@@ -3,3 +3,8 @@ scripts/generate-thumbnails.sh
 scripts/generate-thumbnails-*.sh
 scripts/generate-ab-variants*.sh
 scripts/regen-*.sh
+
+# The Le'Aleot pack's reference docs are repo content, not local media.
+# Re-include them: the base "references/" pattern above matches ANY directory
+# named references, including shared/references/.
+!shared/references/

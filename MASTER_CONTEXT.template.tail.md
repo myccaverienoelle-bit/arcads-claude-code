@@ -91,3 +91,39 @@ These are confirmed behaviors of the Arcads external API.
 
 - Every agent session that generates assets should create (or reuse) a folder named **"Arcads API - YYYY-MM-DD"** with a matching project inside it, then assign all generated assets to that project.
 - API calls: `POST /v1/folders`, `POST /v1/projects`, `POST /v1/assets/add-to-project`. Check `GET /v1/products/{productId}/folders` first to avoid duplicates.
+
+## Locked offer parameters — Le'Aleot (optical offer pack)
+
+Pasted from `shared/references/offer-defaults.md` (the canonical copy) per the
+Le'Aleot skill pack install. Standing constraints — apply to every offer
+creative unless the user overrides them explicitly in the current request. If
+this section and the reference file disagree, the reference file wins.
+
+### Framing
+- No percentage-off language. None. Not in VO, on-screen text, headline, or
+  primary text. Convert to inclusion or access per the reframe table in
+  `shared/references/offer-architecture.md`.
+- No "sale", "save", "discount", "deal", or "lowest price".
+- The offer is scarce, not cheap. Every asset says so structurally.
+
+### Current offer parameters
+- Limit: 20
+- Runs through: September 30
+- Window: 30 days from September 1
+
+### Batch sizing by cap
+| Cap | Assets | Formats | Note |
+|---|---|---|---|
+| Under 25 | 4 | 1 | One per hook angle. Tight radius, small budget. |
+| 25 to 100 | 8 | 2 | Standard matrix. |
+| Uncapped | 8, then scale winners | 2 | Refresh presenter every two weeks. |
+
+### Countdown mechanic, required on capped offers
+1. Launch asset states the full cap.
+2. At roughly half filled, regenerate the anchor frame with the new number and
+   re-render. Same script, same presenter, new count.
+3. Final week, the count plus the date carries the whole close beat.
+
+Budget one regeneration cycle per week of the window. Never state a remaining
+count the practice has not confirmed. A fabricated countdown is the fastest
+way to lose the account.
